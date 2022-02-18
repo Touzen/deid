@@ -6,7 +6,7 @@ from tqdm import tqdm
 from transformers import BertForTokenClassification, BertTokenizerFast
 from spacy.lang.sv import Swedish
 
-import writer
+import sgml
 
 SPECIAL_TOKENS = {'[SEP]', '[CLS]', '[PAD]'}
 
@@ -49,10 +49,14 @@ def read_batches(file_location, batch_size=64):
 
 
 def main(model, tokenizer, file_location, out_location):
+    sgml_data = []
     for batch in read_batches(file_location):
         X_test, y_pred = classify_bert_ner(model, tokenizer, batch)
 
-        writer.write_sgml(X_test, y_pred, out_location, include_tags=True)
+        sgml_data += sgml.get_sgml(X_test, y_pred, include_tags=True)
+
+    with open(out_location, 'w') as f:
+        f.write('\n'.join(sgml_data))
 
 
 if __name__ == '__main__':
@@ -67,7 +71,7 @@ if __name__ == '__main__':
     args = parser.parse_args()
 
     tokenizer_location = args.tokenizer_location or args.model_location
-    tokenizer = BertTokenizerFast.from_pretrained(tokenizer_location, strip_accents=False, do_lower_case=False)
+    tokenizer = BertTokenizerFast.from_pretrained(tokenizer_location, strip_accents=False)
 
     model = BertForTokenClassification.from_pretrained(args.model_location)
     model.to('cuda:0')

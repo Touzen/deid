@@ -5,7 +5,7 @@ ARG MODELDIR
 WORKDIR /app
 
 COPY deid_bert.py .
-COPY writer.py .
+COPY sgml.py .
 COPY requirements.txt .
 
 VOLUME /data
