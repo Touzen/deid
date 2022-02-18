@@ -45,7 +45,8 @@ def read_batches(file_location, batch_size=64):
             if len(batch) > batch_size:
                 yield batch
                 batch = []
-    yield batch
+    if len(batch) > 0:
+        yield batch
 
 
 def main(model, tokenizer, file_location, out_location):
