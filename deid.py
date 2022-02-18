@@ -1,4 +1,5 @@
 import argparse
+import os
 from typing import List, Tuple
 
 import torch
@@ -8,7 +9,7 @@ from spacy.lang.sv import Swedish
 
 import sgml
 
-SPECIAL_TOKENS = {'[SEP]', '[CLS]', '[PAD]'}
+SPECIAL_TOKENS = {'[SEP]', '[CLS]', '[PAD]', '[UNK]', '[MASK]'}
 
 
 def classify_bert_ner(model: BertForTokenClassification,
@@ -72,7 +73,9 @@ if __name__ == '__main__':
     args = parser.parse_args()
 
     tokenizer_location = args.tokenizer_location or args.model_location
-    tokenizer = BertTokenizerFast.from_pretrained(tokenizer_location, strip_accents=False)
+    lower_case = all(line.lower() == line for line in open(os.path.join(tokenizer_location, 'vocab.txt'))
+                     if line.strip() not in SPECIAL_TOKENS)
+    tokenizer = BertTokenizerFast.from_pretrained(tokenizer_location, strip_accents=False, do_lower_case=lower_case)
 
     model = BertForTokenClassification.from_pretrained(args.model_location)
     model.to('cuda:0')
