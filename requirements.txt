@@ -3,3 +3,4 @@ transformers
 click==7.1.1
 numpy
 tqdm
+datasets
