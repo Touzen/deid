@@ -1,46 +1,32 @@
 import argparse
 import csv
+import hashlib
 
 import datasets
 import torch
-from tqdm import tqdm
-from transformers import pipeline
+from spacy.lang.sv import Swedish
+from transformers import pipeline, AutoTokenizer
 from transformers.pipelines.pt_utils import KeyDataset
+
+from common import post_process, convert_to_sgml
+from create_chunks import chunk_text
 
 SPECIAL_TOKENS = {'[SEP]', '[CLS]', '[PAD]', '[UNK]', '[MASK]'}
 
+sentencizer = Swedish()
+sentencizer.add_pipe('sentencizer')
 
-def post_process(classifications):
-    merged = []
+def make_chunks(batch, tokenizer, deid_field):
+    chunks = []
+    for row in batch[deid_field]:
+        row_chunks = chunk_text(row, tokenizer, sentencizer, 128)
+        for chunk in row_chunks:
+            chunks.append({
+                'chunk': chunk,
+                'hash': hashlib.sha256(row.encode('utf-8')).hexdigest(),
+            })
 
-    for i in range(0, len(classifications)):
-        if classifications[i]['word'][:2] != '##' or len(merged) == 0:
-            merged.append(classifications[i])
-            continue
-
-        previous = merged[-1]
-        previous_words = previous['word'].split(' ')
-        if len(previous_words) > 1:
-            merged[-1]['word'] = ' '.join(previous_words[:-1])
-            classifications[i]['word'] = previous_words[-1] + classifications[i]['word'][2:]
-            merged.append(classifications[i])
-        else:
-            merged[-1]['word'] += classifications[i]['word'][2:]
-            if merged[-1]['entity_group'] == 'O':
-                merged[-1]['entity_group'] = classifications[i]['entity_group']
-
-    return merged
-
-
-def convert_to_sgml(classification):
-    sgml = []
-    for c in classification:
-        if c['entity_group'] == 'O':
-            sgml.append(c['word'])
-        else:
-            sgml.append(f'<{c["entity_group"]}>{c["word"]}</{c["entity_group"]}>')
-
-    return ' '.join(sgml)
+    return {'chunks': chunks}
 
 
 def main(in_file, out_file, deid_field, model_name):
@@ -53,14 +39,29 @@ def main(in_file, out_file, deid_field, model_name):
     csv_writer = csv.DictWriter(open(out_file, 'w'), keys)
     csv_writer.writeheader()
 
+    tokenizer = AutoTokenizer.from_pretrained(model_name)
+    chunked = csv_data.map(lambda b: make_chunks(b, tokenizer, deid_field), batched=True, remove_columns=csv_data.column_names)
+    hash_to_idx = {hashlib.sha256(r[deid_field].encode('utf-8')).hexdigest(): idx for idx, r in enumerate(csv_data)}
+
     ner = pipeline('ner', model=model_name, ignore_labels=[], aggregation_strategy='simple')
 
-    dataset = KeyDataset(csv_data, deid_field)
-    for classification, original in tqdm(zip(ner(dataset), csv_data)):
-        post_processed = post_process(classification)
-        sgml = convert_to_sgml(post_processed)
-        csv_writer.writerow({**original, deid_field: sgml})
+    classifications = ner(KeyDataset(chunked['chunks'], 'chunk'))
 
+    current_hash = chunked['chunks'][0]['hash']
+    current_sgml = []
+    for classification, original in zip(classifications, chunked['chunks']):
+        if current_hash != original['hash']:
+            idx = hash_to_idx[current_hash]
+            csv_writer.writerow({**csv_data[idx], deid_field: ' '.join(current_sgml)})
+
+            current_hash = original['hash']
+            current_sgml = []
+
+        post_processed = post_process(classification)
+        current_sgml.append(convert_to_sgml(post_processed))
+
+    idx = hash_to_idx[current_hash]
+    csv_writer.writerow({**csv_data[idx], deid_field: ' '.join(current_sgml)})
 
 if __name__ == '__main__':
     torch.cuda.set_device(0)
