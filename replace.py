@@ -107,6 +107,10 @@ def obscure_entity(entity: str, tag: str, strategy: str = 'other') -> str:
 def write(line, line_tags, output_filename, include_tags=True):
     f = open(output_filename, 'w')
     for sentence, tags in zip(line, line_tags):
+        if len(tags) == 0 and len(sentence) == 0:
+            f.write('\n')
+            continue
+
         out_line = ''
         prev_tag = tags[0]
 
@@ -185,12 +189,13 @@ def read(input_filename):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('--input', dest='in_file')
-    parser.add_argument('--output', dest='out_file')
+    parser.add_argument('--input', dest='in_file', required=True)
+    parser.add_argument('--output', dest='out_file', required=False)
 
     args = parser.parse_args()
 
     pseudonymised_lines, pseudonymised_tags = deidentify_document(read(args.in_file), deid_strategy='pseudo', labels=[])
 
-    write(pseudonymised_lines, pseudonymised_tags, args.out_file, include_tags=False)
-    write(pseudonymised_lines, pseudonymised_tags, args.out_file + '.tags', include_tags=True)
+    out_file = args.out_file or (args.in_file + '.replaced')
+    write(pseudonymised_lines, pseudonymised_tags, out_file, include_tags=False)
+    write(pseudonymised_lines, pseudonymised_tags, out_file + '.tags', include_tags=True)
