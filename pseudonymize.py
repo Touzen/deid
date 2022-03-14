@@ -5,7 +5,6 @@ import os
 import random
 
 base_dir = os.path.dirname(__file__) + '/'
-verbosity = 0  # For debugging purposes
 
 d = {
     'Y': r'(20|1[0-9])[0-9]{2}',  # OBS! 1000-talet och framåt
@@ -61,13 +60,9 @@ class Pseudonymizer:
     @staticmethod
     def get_word_lists() -> dict:
         lexicons = {}
-        #print('!!', os.walk(base_dir + './pseudo_lexicons'))
         for subdir, dirs, files in os.walk(base_dir + './pseudo_lexicons'):
-            #print("filer")
-            #print(files)
             dirs.sort()
             for file in sorted(files):
-                # print('\t', file)
                 if not re.match(r'^\.', file):
                     phi_label = re.sub(r'.*/pseudo_lexicons/([^/]+)(/.*)?', r'\1', subdir)
                     sub_phi_label = re.sub(r'([0-9][a-z]?_)?(.*)(\.txt)', r'\2', file)
@@ -78,19 +73,16 @@ class Pseudonymizer:
         return lexicons
 
     def pseudonymize_by_label(self, entity, label):
-        #print(entity+" "+label)
         new_entity = entity
         if re.match(r'[^\wåäö]+', entity, flags=re.IGNORECASE):
             return entity
 
         elif 'date' in label.lower():
-        	# fixat för att inte crasha/HD
             try:
                new_entity = self.change_date(entity)
             except:
                new_entity = entity
         elif 'century' in label.lower():
-        	# på 40-talet blir på 40-talet
                new_entity = entity
         elif 'phone_number' in label.lower():
             new_entity = Pseudonymizer.change_phone_number(entity)
@@ -103,8 +95,6 @@ class Pseudonymizer:
             if 'first_name' in label.lower():
                 fallback_wordlist = 'a_unisex_names'
                 default = 'Hen'
-            #elif 'first_name' in label.lower():
-            #    fallback_wordlist = 'first_names'
             elif ('last_name' or 'per') in label.lower():
                 fallback_wordlist = 'last_names'
                 default = 'Hen'
@@ -114,17 +104,10 @@ class Pseudonymizer:
                 default = entity
 
             if entity == new_entity:
- #               #print("entity == new_entity+ :"+entity)
                 if ('name' or 'per') in label.lower():
-                    #print(unisex_names)
-                    #print("label: "+label)
                     new_entity = self.change_entity_by_lexicon(entity, label + 's', fallback_wordlist)
                 elif 'loc' in label.lower():
                     new_entity = self.change_location(entity)
-                    # Här ska inte Stockholm, Skåne och Göteborg etc bytas ut.
-                    #if entity == new_entity:
-                     #   new_entity = use_vectors(entity)
-                     #   print("Vector location: "+new_entity)
                 elif 'unit' in label.lower():
                     new_entity = self.change_health_care_unit(entity)
                 if entity == new_entity:
@@ -132,7 +115,6 @@ class Pseudonymizer:
 
 
             new_entity = new_entity.title() if entity.istitle() else new_entity.upper() if entity.isupper() else new_entity
-            #print(entity + '->' + new_entity)
             return new_entity
         return new_entity
 
@@ -151,9 +133,6 @@ class Pseudonymizer:
             return new_entity
 
     def find_appropriate_word_list(self, entity, phi_label):
-        #print("find_appropriate_word_list entity phi_label: "+entity+" "+phi_label)
-        # ändrade ordningen på first name ordslistorna så att unisex namnen kom först i listan =A
-        #unisex_names blev a_unisex_names för att kunna byta ut unisexnamn mot unisexnamn.
         entity_sub_phi_label = ''
         genitive = False
         phi_label = phi_label.lower()
@@ -168,23 +147,10 @@ class Pseudonymizer:
                 return entity_sub_phi_label, genitive
         return entity_sub_phi_label, genitive
 
-    def change_entity_by_vector(self, entity, model):
-        if self.consistent:
-            random.seed(self.salt)
-
-        if len(entity.split()) > 1:
-            entity = entity.split()[0]
-
-        new_entity = model.most_similar(positive=[entity], topn=1)
-        new_entity = random.choice(new_entity)[0]
-        return new_entity
-
     def change_entity_by_lexicon(self, entity, phi_label, backup_word_list=''):
-        #print("Change entity, phi_label : "+entity+" "+phi_label)
         entity_sub_phi_label, genitive = self.find_appropriate_word_list(entity, phi_label)
 
         if entity_sub_phi_label != '':
-            #print(entity, entity_sub_phi_label)
             new_entity = self.generate_new_phi(phi_label, entity_sub_phi_label, entity, genitive=genitive)
             return new_entity
         else:
@@ -262,7 +228,6 @@ class Pseudonymizer:
             return new_date
         else:
             new_date = self.change_by_expression(entity)
-            #print(new_date)
             if new_date == entity:
                 for number in entity:
                     if number.isdigit() and int(number) > 1:
@@ -272,9 +237,6 @@ class Pseudonymizer:
 
     def change_by_expression(self, date):
         new_date = date
-        #if "talet" in date:
-        #    print("TALET "+str(date))
-        #    return date
         if len(date) < 6:  # TODO: Other way to check if year is missing
             new_date += date + '-20'
         for expression in date_expressions:
@@ -309,12 +271,11 @@ class Pseudonymizer:
         if len(new_date) > 1:
             month = new_date[1]  # TODO: Consider fixing, creates errors for january 2020 et cetera? Use strftime info?
             month_index = int(new_date[1].lstrip('0')) - 1
-            #print("CONVERTED")
-            #print("months: "+str(months))
-            #print("month_index: "+str(month_index))
+
             if month_index <= len(months):
                 converted_month = months[month_index]
                 date = re.sub(r'([0-9]{1,2})-*' + month + r'-([0-9]{2,4})', r'\1 ' + converted_month + r' \2', date)
+
         return date
 
     def change_health_care_unit(self, entity):
@@ -322,37 +283,3 @@ class Pseudonymizer:
         if new_entity == entity:
             new_entity = self.change_entity_by_lexicon(entity, 'locations')
         return new_entity
-
-
-if __name__ == '__main__':
-    ps = Pseudonymizer()
-    print("ORIGIN: "+'20 dec')
-    name = ps.pseudonymize_by_label('20 dec', 'date_part')
-    print(name)
-    print("ORIGIN: "+'20 dec 2019 - 22 dec 2019')
-    name = ps.pseudonymize_by_label('20 dec 2019 - 22 dec 2019', 'full_date')
-    print(name)
-    print("ORIGIN: "+'3/3-4/3')
-    name = ps.pseudonymize_by_label('3/3-4/3', 'date_part')
-    print(name)
-    #print("ORIGIN: "+'1940-talet')
-    #name = ps.pseudonymize_by_label('1940-talet', 'century')
-    #print(name)
-    print("ORIGIN: "+'7 april 2020')
-    name = ps.pseudonymize_by_label('7 april 2020', 'full_date')
-    print(name)
-    print("ORIGIN: "+'20130310-20140323')
-    name = ps.pseudonymize_by_label('20130310-20140323', 'full_date')
-    print(name)
-    print("ORIGIN: "+'Stockholm')
-    name = ps.pseudonymize_by_label('Stockholm', 'location')
-    print(name)
-    print("ORIGIN: "+'Anna')
-    for number in range(10):
-        name = ps.pseudonymize_by_label('Anna', 'first_name')
-        print(name)
-    print("ORIGIN: "+'Johansson')
-    for number in range(10):
-    	name = ps.pseudonymize_by_label('Johansson', 'last_name')
-    	print(name)    
-    
