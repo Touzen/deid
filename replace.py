@@ -98,8 +98,7 @@ def obscure_entity(entity: str, tag: str, strategy: str = 'other') -> str:
         elif 'remove' in strategy:
             return re.sub(r'([^ ]+)', 'XXX', entity)
         else:
-            print('De-identification strategy', strategy, 'not found, using tags')
-            return obscure_entity(entity, tag, strategy='tag')
+            raise NotImplementedError(f'De-identification strategy "{strategy}" not found')
     else:
         return entity
 
@@ -191,11 +190,15 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--input', dest='in_file', required=True)
     parser.add_argument('--output', dest='out_file', required=False)
+    parser.add_argument('--strategy', dest='strategy', choices=['mask', 'tag', 'pseudo', 'remove'], default='pseudo')
+    parser.add_argument('--deid-only', dest='deid_only', type=bool, default=False)
 
     args = parser.parse_args()
 
-    pseudonymised_lines, pseudonymised_tags = deidentify_document(read(args.in_file), deid_strategy='pseudo', labels=[])
+    deid_lines, deid_tags = deidentify_document(read(args.in_file), deid_strategy=args.strategy, labels=[])
 
     out_file = args.out_file or (args.in_file + '.replaced')
-    write(pseudonymised_lines, pseudonymised_tags, out_file, include_tags=False)
-    write(pseudonymised_lines, pseudonymised_tags, out_file + '.tags', include_tags=True)
+    write(deid_lines, deid_tags, out_file, include_tags=False)
+
+    if not args.deid_only:
+        write(deid_lines, deid_tags, out_file + '.tags', include_tags=True)
