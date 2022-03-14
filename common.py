@@ -10,6 +10,9 @@ def convert_to_sgml(classification):
 
 
 def post_process(classifications):
+    if len(classifications) == 0:
+        return []
+
     merged = []
 
     classifications[-1]['word'] = classifications[-1]['word'].replace('[PAD]', '').strip()
@@ -22,10 +25,15 @@ def post_process(classifications):
         previous_words = previous['word'].split(' ')
         if len(previous_words) > 1:
             merged[-1]['word'] = ' '.join(previous_words[:-1])
+            merged[-1]['end'] -= (len(previous_words[-1]) + 1)  # Don't forget the space
+
             classifications[i]['word'] = previous_words[-1] + classifications[i]['word'][2:]
+            classifications[i]['start'] -= len(previous_words[-1])
+
             merged.append(classifications[i])
         else:
             merged[-1]['word'] += classifications[i]['word'][2:]
+            merged[-1]['end'] += len(classifications[i]['word'][2:])
             if merged[-1]['entity_group'] == 'O':
                 merged[-1]['entity_group'] = classifications[i]['entity_group']
 
