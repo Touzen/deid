@@ -1,6 +1,7 @@
 import argparse
 import csv
 import hashlib
+import os
 
 from spacy.lang.sv import Swedish
 from transformers import AutoTokenizer
@@ -21,7 +22,10 @@ def chunk_text(text, tokenizer, sentencizer, max_length):
         length = len(tokenizer.tokenize(s_text))
 
         if length > max_length:
-            raise ValueError(f'Unreasonably long sentence: {s_text}')
+            with open('error.log', 'a' if os.path.exists('error.log') else 'w') as f:
+                f.write(s_text + '\n')
+            return ['[UNK]']
+            #raise ValueError(f'Unreasonably long sentence: {s_text}')
 
         if chunk_length + length > max_length:
             chunks.append(' '.join(chunk))
