@@ -1,5 +1,6 @@
 import argparse
 import re
+import os
 
 from tqdm import tqdm
 
@@ -75,9 +76,10 @@ def deidentify_document(data, deid_strategy: str = 'mask', labels=[]):
             new_X.append(deidentified_sentence)
             new_y.append(sentence_labels)
         except:
-            with open('/data/error.sentences.log', 'a') as f:
-                f.write(' '.join([x['word'] for x in sentence]) + '\n')
-            with open('/data/error.tags.log', 'a') as f:
+            mode = 'a' if os.path.exists('error.sentences.log') else 'w'
+            with open('error.sentences.log', mode) as f:
+                f.write(' '.join([x for x in sentence]) + '\n')
+            with open('error.tags.log', mode) as f:
                 f.write(' '.join(tags) + '\n')
     return new_X, new_y
 

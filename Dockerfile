@@ -4,8 +4,8 @@ ARG MODELDIR
 
 WORKDIR /app
 
-COPY deid_bert.py .
-COPY sgml.py .
+COPY *.py ./
+COPY pseudo_lexicons ./pseudo_lexicons
 COPY requirements.txt .
 
 VOLUME /data
@@ -22,4 +22,4 @@ RUN pip3 install -r requirements.txt -f https://download.pytorch.org/whl/torch_s
 RUN pip3 install -U pip setuptools wheel
 RUN pip3 install -U spacy
 
-CMD python3 deid_bert.py --model ./model --input /data/${DATA_FILENAME} --output /data/deid.txt
+CMD python3 deid.py --model ./model --input /data/${DATA_FILENAME} --output /data/deid.txt

@@ -77,4 +77,4 @@ if __name__ == '__main__':
     output_location = args.output_location or f'{args.file_location}.deid'
 
     with torch.no_grad():
-        main(args.file_location, args.output_location, args.deid_field, args.model_location)
+        main(args.file_location, output_location, args.deid_field, args.model_location)
