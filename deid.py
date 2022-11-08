@@ -55,7 +55,8 @@ if __name__ == '__main__':
     parser.add_argument('--sentencize', dest='sentencize', type=bool, required=False, default=False)
 
     args = parser.parse_args()
+    
+    output_location = args.output_location or args.file_location + '.out'
 
     with torch.no_grad():
-        main(args.model_location, args.file_location, args.output_location or args.file_location + '.out',
-             args.total_lines, args.sentencize)
+        main(args.model_location, args.file_location, output_location, args.total_lines, args.sentencize)
