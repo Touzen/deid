@@ -6,6 +6,8 @@ You can either run the code directly on your computer or create a docker image c
 
 ## Instructions for deidentifying
 
+These instructions assume that you are in an environment with the necessary dependencies installed. If this does not describe your setup, please follow the instructions in the end of this README.
+
 There are three different scripts depending on what type of data you are working with. After running the script to detect PII, there is another script to replace the sensitive data. But first, we will describe how to run the taggers.
 
 ### Plain text files
@@ -42,7 +44,7 @@ You can transfer the software to a disconnected environment by building a docker
 
 ### Build the container
 
-    docker build -t deid -f Dockerfile .
+    sudo docker build -t deid -f Dockerfile .
 
 This will build a docker container called `deid`. Save it to a file:
 
@@ -50,8 +52,8 @@ This will build a docker container called `deid`. Save it to a file:
 
 Once the file has been transferred to your disconnected system, you can load it:
 
-    docker load -i deid-image.tgz
+    sudo docker load -i deid-image.tgz
 
 Finally, you can start the container and run the non-docker instructions.
 
-    docker run --gpus all -v /path/to/data:/data -v /path/to/ner-model -it deid bash
+    sudo docker run --gpus all -v /path/to/data:/data -v /path/to/ner-model -it deid bash
