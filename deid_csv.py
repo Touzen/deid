@@ -43,7 +43,7 @@ def main(in_file, out_file, deid_field, model_name):
     chunked = csv_data.map(lambda b: make_chunks(b, tokenizer, deid_field), batched=True, remove_columns=csv_data.column_names)
     hash_to_idx = {hashlib.sha256(r[deid_field].encode('utf-8')).hexdigest(): idx for idx, r in enumerate(csv_data)}
 
-    ner = pipeline('ner', model=model_name, ignore_labels=[], aggregation_strategy='simple')
+    ner = pipeline('ner', model=model_name, ignore_labels=[], aggregation_strategy='simple', device=0)
 
     classifications = ner(KeyDataset(chunked['chunks'], 'chunk'))
 
@@ -58,14 +58,12 @@ def main(in_file, out_file, deid_field, model_name):
             current_sgml = []
 
         post_processed = post_process(classification)
-        current_sgml.append(convert_to_sgml(post_processed))
+        current_sgml.append(convert_to_sgml(post_processed, original['chunk']))
 
     idx = hash_to_idx[current_hash]
     csv_writer.writerow({**csv_data[idx], deid_field: ' '.join(current_sgml)})
 
 if __name__ == '__main__':
-    torch.cuda.set_device(0)
-
     parser = argparse.ArgumentParser()
     parser.add_argument('--model', dest='model_location', type=str, required=True)
     parser.add_argument('--input', dest='file_location', type=str, required=True)

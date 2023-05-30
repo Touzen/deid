@@ -1,14 +1,3 @@
-def convert_to_sgml(classification):
-    sgml = []
-    for c in classification:
-        if c['entity_group'] == 'O':
-            sgml.append(c['word'])
-        else:
-            sgml.append(f'<{c["entity_group"]}>{c["word"]}</{c["entity_group"]}>')
-
-    return ' '.join(sgml)
-
-
 def post_process(classifications):
     if len(classifications) == 0:
         return []
@@ -39,3 +28,17 @@ def post_process(classifications):
 
     return merged
 
+
+def convert_to_sgml(classifications, original):
+    last_idx = 0
+    processed = ''
+    for c in classifications:
+        if c['entity_group'] == 'O':
+            continue
+
+        processed += original[last_idx:c['start']]
+        processed += f'<{c["entity_group"]}>{original[c["start"]:c["end"]]}</{c["entity_group"]}>'
+        last_idx = c['end']
+    processed += original[last_idx:]
+
+    return processed
