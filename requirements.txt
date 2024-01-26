@@ -1,6 +1,6 @@
-torch==1.12.1+cu113
-transformers
+torch==1.12.1
+transformers==4.24.0
 click==7.1.1
 numpy
 tqdm
-datasets
+datasets==2.6.1

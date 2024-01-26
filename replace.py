@@ -97,8 +97,6 @@ def obscure_entity(entity: str, tag: str, strategy: str = 'other') -> str:
         elif 'pseudo' in strategy:
             pseudonym = pseudonymizer.pseudonymize_by_label(entity, tag)
             return pseudonym
-        elif 'remove' in strategy:
-            return re.sub(r'([^ ]+)', 'XXX', entity)
         else:
             raise NotImplementedError(f'De-identification strategy "{strategy}" not found')
     else:
@@ -139,60 +137,32 @@ def read(input_filename):
 
     with open(input_filename, 'r') as f:
         for line in f:
-            words = []
+            spans = []
             tags = []
 
-            latest_tag = 'O'
-            for word in line.strip().split():
-                if start_tag.search(word) and end_tag.search(word):
-                    preceding, tag, continuation = start_tag.split(word)
-                    word, tag, trailing = end_tag.split(continuation)
+            latest_idx = 0
+            for starter, ender in zip(start_tag.finditer(line), end_tag.finditer(line)):
+                if starter.start() > latest_idx:
+                    spans.append(line[latest_idx:starter.start()])
+                    tags.append('O')
 
-                    if preceding:
-                        words.append(preceding)
-                        tags.append(latest_tag)
+                spans.append(line[starter.end():ender.start()])
+                tags.append(line[starter.start()+1:starter.end()-1])
+                latest_idx = ender.end()
 
-                    words.append(word)
-                    tags.append(tag)
+            trailing = line[latest_idx:]
+            if trailing:
+                spans.append(trailing)
+                tags.append('O')
 
-                    if trailing:
-                        words.append(trailing)
-                        tags.append(latest_tag)
-
-                elif start_tag.search(word):
-                    preceding, tag, word = start_tag.split(word)
-
-                    if preceding:
-                        words.append(preceding)
-                        tags.append(latest_tag)
-
-                    latest_tag = tag
-                    words.append(word)
-                    tags.append(latest_tag)
-
-                elif end_tag.search(word):
-                    word, tag, trailing = end_tag.split(word)
-
-                    words.append(word)
-                    tags.append(latest_tag)
-
-                    latest_tag = 'O'
-                    if trailing:
-                        words.append(trailing)
-                        tags.append(latest_tag)
-
-                else:
-                    words.append(word)
-                    tags.append(latest_tag)
-
-            yield words, tags
+            yield spans, tags
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--input', dest='in_file', required=True)
     parser.add_argument('--output', dest='out_file', required=False)
-    parser.add_argument('--strategy', dest='strategy', choices=['mask', 'tag', 'pseudo', 'remove'], default='pseudo')
+    parser.add_argument('--strategy', dest='strategy', choices=['mask', 'tag', 'pseudo'], default='pseudo')
     parser.add_argument('--deid-only', dest='deid_only', type=bool, default=False)
 
     args = parser.parse_args()

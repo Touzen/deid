@@ -30,7 +30,7 @@ def generate_lines(file_location, length=None):
 
 
 def main(model_location, file_location, out_location, total_lines, sentencize):
-    ner = pipeline('ner', model=model_location, ignore_labels=[], aggregation_strategy='simple', device=0)
+    ner = pipeline('ner', model=model_location, ignore_labels=[], aggregation_strategy='simple')
 
     if sentencize:
         data = generate_sentences(file_location, total_lines)
@@ -38,14 +38,17 @@ def main(model_location, file_location, out_location, total_lines, sentencize):
         data = generate_lines(file_location, total_lines)
 
     with open(out_location, 'w') as f:
-        for classification in ner(data, batch_size=64):
+        for line in data:
+            classification = ner(line)
             post_processed = post_process(classification)
-            sgml = convert_to_sgml(post_processed)
+            sgml = convert_to_sgml(post_processed, line)
             f.write(sgml + '\n')
 
 
 if __name__ == '__main__':
-    torch.cuda.set_device(0)
+    if torch.cuda.is_available():
+        print('Using cuda device #0...')
+        torch.cuda.set_device(0)
 
     parser = argparse.ArgumentParser()
     parser.add_argument('--model', dest='model_location', type=str, required=True)

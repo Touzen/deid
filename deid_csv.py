@@ -7,6 +7,7 @@ import torch
 from spacy.lang.sv import Swedish
 from transformers import pipeline, AutoTokenizer
 from transformers.pipelines.pt_utils import KeyDataset
+from tqdm import tqdm
 
 from common import post_process, convert_to_sgml
 from create_chunks import chunk_text
@@ -49,7 +50,7 @@ def main(in_file, out_file, deid_field, model_name):
 
     current_hash = chunked['chunks'][0]['hash']
     current_sgml = []
-    for classification, original in zip(classifications, chunked['chunks']):
+    for classification, original in tqdm(zip(classifications, chunked['chunks'])):
         if current_hash != original['hash']:
             idx = hash_to_idx[current_hash]
             csv_writer.writerow({**csv_data[idx], deid_field: ' '.join(current_sgml)})

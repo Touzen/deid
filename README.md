@@ -4,6 +4,10 @@ This repository contatains a deidentification system based on BERT NER models. T
 
 You can either run the code directly on your computer or create a docker image containing the code and its dependencies.
 
+## Installation
+
+Run the `install.sh` script.
+
 ## Instructions for deidentifying
 
 These instructions assume that you are in an environment with the necessary dependencies installed. If this does not describe your setup, please follow the instructions in the end of this README.
