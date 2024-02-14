@@ -60,4 +60,4 @@ Once the file has been transferred to your disconnected system, you can load it:
 
 Finally, you can start the container and run the non-docker instructions.
 
-    sudo docker run --gpus all -v /path/to/data:/data -v /path/to/ner-model -it deid bash
+    sudo docker run --gpus all -v /path/to/data:/data -v /path/to/ner-model:/model -it deid bash
