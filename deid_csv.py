@@ -44,7 +44,7 @@ def main(in_file, out_file, deid_field, model_name):
     chunked = csv_data.map(lambda b: make_chunks(b, tokenizer, deid_field), batched=True, remove_columns=csv_data.column_names)
     hash_to_idx = {hashlib.sha256(r[deid_field].encode('utf-8')).hexdigest(): idx for idx, r in enumerate(csv_data)}
 
-    ner = pipeline('ner', model=model_name, ignore_labels=[], aggregation_strategy='simple', device=0)
+    ner = pipeline('ner', model=model_name, ignore_labels=[], aggregation_strategy='simple')
 
     classifications = ner(KeyDataset(chunked['chunks'], 'chunk'))
 
