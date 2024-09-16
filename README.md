@@ -26,7 +26,7 @@ The `DEID_FIELD` is the column you want to deidentify.
 
 ### CoNLL files
 
-    python deid.py --model MODEL_LOCATION --input INPUT_LOCATION --out OUTPUT_LOCATION
+    python deid_conll.py --model MODEL_LOCATION --input INPUT_LOCATION --out OUTPUT_LOCATION
 
 This will produce an intermediate file that you can inspect. This format is called ESGML and is a sort of pseudo-SGML format specific to this project. You can convert this back to CoNLL after replacing the sensitive data.
 
