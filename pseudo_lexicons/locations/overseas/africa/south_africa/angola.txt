@@ -1,0 +1,283 @@
+Name of town or city
+Ambriz
+Andulo
+Baía Farta
+Bailundo
+Balombo
+Benguela
+Bibala
+Vila Arriaga
+Biula
+Bungo
+Caála
+Kaala
+Kahala
+Robert Williams
+Vila Robert Williams
+Cabamba
+Cabinda
+Kabinda
+Caboledo
+Cacolo
+Caconda
+Caculama
+Cacuso
+Cafunfo
+Cahama
+Caiengue
+Caimbambo
+Calandala
+Calenga
+Kalenga
+Calonda
+Calucinga
+Calulo
+Caluquembe
+Kalukembe
+Camabatela
+Camacupa
+General Machado
+Vila General Machado
+Camanongue
+Buçaco
+Kamenongue
+Camaxilo
+Cambambe
+Cambongue
+Cambundi
+Nova Gaia
+Catembo
+Camissombo
+Veríssimo Sarmento
+Candjimbe
+Cangamba
+Vila de Aljustrel
+Cangandala
+Cangumbe
+Capelongo
+Cubango
+Kuvango
+Capenda Camulemba
+Capulo
+Cassanguide
+Cassanguidi
+Cassongue
+Catabola
+Katabola
+Chissamba
+Nova Sintra
+Catacanha
+Catchiungo
+Katchiungo
+Katchungo
+Cantchiungo
+Catumbela
+Caungula
+Caxita Cameia
+Caxito
+Cazaje
+Cazage
+Cazombo
+Cela
+Chiange
+Gambos
+Chibanda
+Chibemba
+Chibia
+Chicala
+Chingufo
+Chipindo
+Chissamba
+Chitado
+Chitembo
+Coemba
+Colui
+Candingo
+Conda
+Cota
+Coutada
+Cuangar
+Cuango-Luzamba
+Kwango
+Luzamba
+Cuango
+Cuasa
+Cubal
+Cuchi
+Cuilo
+Cuima
+Cuimba
+Cuito Cuanavale
+Cuvelai
+Dala
+Damba
+Didimbo
+Dombe Grande
+Dondo
+Dongo
+Dundo
+Chitato
+Ekunha
+Vila Flor
+Folgares
+Funda
+Gabela
+Galo
+Ganda
+Golungo Alto
+Guri
+Huambo
+Nova Lisboa
+Humpata
+Jamba
+Jamba
+Kuito
+Bié
+Silva Porto
+Lândana
+Cacongo
+Leúa
+Lobito
+Lombe
+Longa
+Longonjo
+Luacano
+Dilolo
+Luanda
+Loanda
+São Paulo de Loanda
+Luau
+Luau
+Vila Teixeira de Sousa
+Lubango
+Sá da Bandeira
+Lucala
+Lucapa
+Lukapa
+Lucusse
+Luena
+Lwena
+Luso
+Vila Luso
+Luiana
+Luimbale
+Londuimbali
+Luma Cassao
+Lumbala N'guimbo
+Lumbala
+Lumeje
+Luremo
+Luxilo
+M'Bimbi
+Bimbe
+Malanje
+Malange
+Malembo
+Maludi
+Marimba
+Marimbanguengo
+Massango
+Matala
+Mavinga
+Mbanza-Congo
+M'banza-Kongo
+São Salvador
+São Salvador do Congo
+Menongue
+Vila Serpa
+Pinto
+Serpa Pinto
+Moçâmedes
+Muchinda
+Muconda
+Nova Chaves
+Mucumbo
+Mucusso
+Mucussueje
+Muginga
+Mulondo
+Mungo
+Munhango
+Mussende
+Musserra
+Mafuca
+Mussuco
+N'dalatando
+Vila Salazar
+N'zeto
+Nzeto
+Ambrizete
+Namacunde
+Santa Clara
+Negage
+Nharea
+Nóqui
+Nzagi
+Andrada
+Ondjiva
+Pinheiro
+Porto Amboim
+Gunza
+Quela
+Quibala
+Kibala
+Quibaxe
+Quicombo
+Kikombo
+Quilengues
+Quimavongo
+Quimavongo
+Quimbango
+Quimbango
+Quimbele
+Quimbele
+Quipungo
+Gambos
+Quipungo
+Gambos
+Quirima
+Quirima
+Sacomar
+
+Saco-Mar
+Saco Mar
+Samunona
+Saurimo
+Henrique de Carvalho
+Savate
+Candingo
+Savungo
+Songo
+Soyo
+Santo António do Zaire
+Sumbe
+Novo Redondo
+Tchindjenje
+Quingenge
+Tchipelongo
+Techamutete
+Chamutete
+Tentativa
+Tombua
+Tomboa
+Tombwa
+Tombwe
+Porto Alexandre
+Tumba
+Uíge
+Uije
+Carmona
+Vila Marechal Carmona
+Uku
+Vila Nova do Seles
+Ukuma
+Cuma
+Viana
+Waku Kungo
+Waku Kundo
+Santa Comba
+Buandangue
+Uaco Cungo
+Xá-Muteba
+Xangongo
+Vila Roçades

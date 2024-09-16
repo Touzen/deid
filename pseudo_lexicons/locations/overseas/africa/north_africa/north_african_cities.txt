@@ -1,0 +1,85 @@
+Cairo
+Kairo
+Alexandria
+Casablanca
+Giza
+Tripoli
+Algiers
+Rabat
+Subra al-Haymah
+Fez
+Marrakech
+Oran
+Benghazi
+Tunis
+Agadir
+Tangiers
+Meknes
+Port Said
+Constantine
+Suez
+El Mahalla el Kubra
+Tanta
+Mansura
+Luxor
+Asyut
+Oujda
+Kenitra
+Tetouan
+Zagazig
+Faiyum
+Ismailia
+Asfi
+Batnah
+Sfax
+Aswan
+Damanhur
+Annaba
+Setif
+El Minya
+Sidi bel Abbes
+Beni Suef
+Qina
+Suhaj
+Biskara
+Homs
+Misratah
+Shibin el Kom
+Zawiyah
+Djelfa
+Tebessa
+Blida
+Sakikdah
+Banha
+Huribgah
+Bejaia
+Tiyarat
+Barqa
+Zlitan
+Beni Mellal
+Susah
+Garyan
+Tobruk
+Kafr el Sheikh
+Mallawi
+Yafran
+El Jadida
+al-Bayda
+Bilbays
+Ksar el Kabir
+Tarhuna
+Darnah
+Mit Gamr
+Kairouan
+El Arish
+Bizerte
+Nador
+Jirja
+Gabes
+Edfu
+El Araich
+Khamissat
+Disuq
+Sattat
+Bilqas
+Idku

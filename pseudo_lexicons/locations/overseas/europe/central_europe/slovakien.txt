@@ -1,0 +1,282 @@
+Bratislava	Bratislava Region	432,864	428,672	+0.98%
+Košice
+Prešov
+Žilina
+Banská Bystrica
+Nitra
+Trnava
+Trenčín
+Martin
+Poprad
+Prievidza
+Zvolen
+Považská Bystrica
+Michalovce
+Nové Zámky
+Spišská Nová Ves
+Komárno
+Humenné
+Levice
+Bardejov
+Liptovský Mikuláš
+Lučenec
+Piešťany
+Ružomberok
+Topoľčany
+Trebišov
+Čadca
+Rimavská Sobota
+Dubnica nad Váhom
+Pezinok
+Dunajská Streda
+Vranov nad Topľou
+Partizánske
+Šaľa
+Hlohovec
+Brezno
+Senica
+Nové Mesto nad Váhom
+Senec
+Snina
+Rožňava
+Žiar nad Hronom
+Dolný Kubín
+Bánovce nad Bebravou
+Púchov
+Malacky
+Handlová
+Kežmarok
+Stará Ľubovňa
+Sereď
+Kysucké Nové Mesto
+Skalica
+Galanta
+Levoča
+Detva
+Šamorín
+Sabinov
+Revúca
+Veľký Krtíš
+Stupava
+Myjava
+Zlaté Moravce
+Bytča
+Moldava nad Bodvou
+Holíč
+Nová Dubnica
+Svidník
+Fiľakovo
+Stropkov
+Kolárovo
+Štúrovo
+Banská Štiavnica
+Šurany
+Tvrdošín
+Modra
+Veľké Kapušany
+Stará Turá
+Krompachy
+Veľký Meder
+Vráble
+Sečovce
+Krupina
+Námestovo
+Svit
+Vrútky
+Turzovka
+Hriňová
+Hurbanovo
+Hnúšťa
+Liptovský Hrádok
+Kráľovský Chlmec
+Trstená
+Nová Baňa
+Šahy
+Tornaľa
+Krásno nad Kysucou
+Želiezovce
+Spišská Belá
+Medzilaborce
+Lipany
+Nemšová
+Turčianske Teplice
+Sobrance
+Veľký Šariš
+Žarnovica
+Gelnica
+Vrbové
+Rajec
+Svätý Jur
+Dobšiná
+Poltár
+Ilava
+Gabčíkovo
+Kremnica
+Sládkovičovo
+Gbely
+Nesvady
+Sliač
+Šaštín-Stráže
+Bojnice
+Brezová pod Bradlom
+Medzev
+Strážske
+Turany
+Nováky
+Trenčianske Teplice
+Leopoldov
+Tisovec
+Giraltovce
+Vysoké Tatry
+Spišské Podhradie
+Hanušovce nad Topľou
+Čierna nad Tisou
+Tlmače
+Spišské Vlachy
+Jelšava
+Podolínec
+Rajecké Teplice
+Spišská Stará Ves
+Modrý Kameň
+Dudince
+Bratislava	Bratislava Region	432,864	428,672	+0.98%
+Kosice
+Presov
+zilina
+Banska Bystrica
+Nitra
+Trnava
+Trencin
+Martin
+Poprad
+Prievidza
+Zvolen
+Povazska Bystrica
+Michalovce
+Nove Zamky
+Spisska Nova Ves
+Komarno
+Humenne
+Levice
+Bardejov
+Liptovsky Mikulas
+Lucenec
+Piesťany
+Ruzomberok
+Topolcany
+Trebisov
+Cadca
+Rimavska Sobota
+Dubnica nad Vahom
+Pezinok
+Dunajska Streda
+Vranov nad Toplou
+Partizanske
+sala
+Hlohovec
+Brezno
+Senica
+Nove Mesto nad Vahom
+Senec
+Snina
+Rozňava
+ziar nad Hronom
+Dolny Kubin
+Banovce nad Bebravou
+Puchov
+Malacky
+Handlova
+Kezmarok
+Stara Lubovňa
+Sereď
+Kysucke Nove Mesto
+Skalica
+Galanta
+Levoca
+Detva
+samorin
+Sabinov
+Revuca
+Velky Krtis
+Stupava
+Myjava
+Zlate Moravce
+Bytca
+Moldava nad Bodvou
+Holic
+Nova Dubnica
+Svidnik
+Filakovo
+Stropkov
+Kolarovo
+sturovo
+Banska stiavnica
+surany
+Tvrdosin
+Modra
+Velke Kapusany
+Stara Tura
+Krompachy
+Velky Meder
+Vrable
+Secovce
+Krupina
+Namestovo
+Svit
+Vrutky
+Turzovka
+Hriňova
+Hurbanovo
+Hnusťa
+Liptovsky Hradok
+Kralovsky Chlmec
+Trstena
+Nova Baňa
+sahy
+Tornala
+Krasno nad Kysucou
+zeliezovce
+Spisska Bela
+Medzilaborce
+Lipany
+Nemsova
+Turcianske Teplice
+Sobrance
+Velky saris
+zarnovica
+Gelnica
+Vrbove
+Rajec
+Sväty Jur
+Dobsina
+Poltar
+Ilava
+Gabcikovo
+Kremnica
+Sladkovicovo
+Gbely
+Nesvady
+Sliac
+sastin-Straze
+Bojnice
+Brezova pod Bradlom
+Medzev
+Strazske
+Turany
+Novaky
+Trencianske Teplice
+Leopoldov
+Tisovec
+Giraltovce
+Vysoke Tatry
+Spisske Podhradie
+Hanusovce nad Toplou
+Cierna nad Tisou
+Tlmace
+Spisske Vlachy
+Jelsava
+Podolinec
+Rajecke Teplice
+Spisska Stara Ves
+Modry Kameň
+Dudince

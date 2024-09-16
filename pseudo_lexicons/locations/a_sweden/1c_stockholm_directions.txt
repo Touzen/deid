@@ -1,0 +1,5 @@
+Nordväst
+Öst
+Nord
+Syd
+Väst
