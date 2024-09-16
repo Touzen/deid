@@ -1,6 +1,6 @@
 # deid
 
-This repository contatains a deidentification system based on BERT NER models. The system has support for plain text files, conll files and csv files.
+This repository contains a deidentification system based on BERT NER models. The system has support for plain text files, conll files and csv files.
 
 You can either run the code directly on your computer or create a docker image containing the code and its dependencies.
 
