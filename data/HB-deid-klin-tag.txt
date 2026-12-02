@@ -1,0 +1,31 @@
+(Den här texten är fiktiv)
+<Date_Part>2020-07-27</Date_Part>
+<Age>22-årig</Age> patient med <Organisation>TBC</Organisation> inkom idag till <Health_Care_Unit>Lungkliniken</Health_Care_Unit>, <Health_Care_Unit>Karolinska Universitessjukhuset</Health_Care_Unit>, <Location>Solna</Location>. Patienten har varit i <Location>Somalia</Location>. Han åtföljdes av sin mor <First_Name>Samira</First_Name> <Last_Name>Ahmed</Last_Name>, tel <Phone_Number>070-578 38 32</Phone_Number>, <Location>Rådmansgatan</Location> 4, 114 24 <Location>Stockholm</Location>. <First_Name>Samira</First_Name> var mycket orolig för sin son. Patienten kom tillbaka till <Location>Sverige</Location> den <Date_Part>20 juli</Date_Part> från <Location>Somalia</Location> Patienten har personnummer <Personnummer>19981212-1237</Personnummer>. I <Location>Mogadishu</Location> badade patienten i havet och blev biten av stingrocka som orsakade ett sår över vaden. Patienten har feber som har pendlat mellan 38 och 40 grader i två veckor och han är medtagen.  Har ordinerat Flukloxacillin, 5 mg dagligen.
+
+<Date_Part>2020-07-28</Date_Part>
+Ingen feber Såret på vaden läker bra.
+
+<Date_Part>2020-07-30</Date_Part>
+Vilande <Organisation>TBC</Organisation>, ska kontrolleras regelbundet på <Health_Care_Unit>Lungkliniken</Health_Care_Unit> Patienten skrivs ut.
+
+Personnummer: <Personnummer>950305-3525</Personnummer> och hans email <Email>hans@dsv.su.se</Email>
+
+<Email>anna@dsv.su.se</Email>
+<Email>peter@dsv.su.se</Email>
+
+<Personnummer>195907209315</Personnummer>
+
+<Date_Part>20 juli</Date_Part>
+
+<Date_Part>5 aug</Date_Part>.
+
+<Date_Part>sept 18</Date_Part>
+
+<Date_Part>2020 07 30</Date_Part>
+
+<Full_Date>2011</Full_Date>/<Date_Part>10</Date_Part>/18
+
+<Date_Part>20111018</Date_Part>
+
+
+
