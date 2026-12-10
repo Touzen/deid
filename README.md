@@ -22,7 +22,7 @@ There are three different scripts depending on what type of data you are working
 
 | Option | Default | Description |
 |---|---|---|
-| `--model` | (required) Path to a fine-tuned NER model directory, or a Hugging Face model ID such as [`dalianis/SweBERT-NER`](https://huggingface.co/dalianis/SweBERT-NER). | Directory or Hub ID of the fine-tuned NER model. |
+| `--model` | (required) Path to a fine-tuned NER model directory, or a Hugging Face model ID such as [`dalianis/SweBERT--NER`](https://huggingface.co/dalianis/SweBERT-NER). | Directory or Hub ID of the fine-tuned NER model. |
 | `--input` | (required) | Text file to deidentify (UTF-8). |
 | `--output` | `INPUT_LOCATION.out` | Where to write the tagged text. |
 | `--tokenizer` | `models/bert_base_cased_sv` | Tokenizer of the base model, the same one used in training. Text is not lowercased. |
@@ -36,6 +36,14 @@ There are three different scripts depending on what type of data you are working
 | `--test_rules TEXT` | | Show what the rules find in `TEXT` and exit. No model is loaded. |
 
 The script runs on a CUDA GPU if available, otherwise on Apple MPS or the CPU.
+
+## Model
+
+The recommended model is [SweBERT-NER](https://huggingface.co/dalianis/SweBERT-NER),
+a Swedish NER model fine-tuned from [KB-BERT](https://huggingface.co/KB/bert-base-swedish-cased).
+It is downloaded automatically from the Hugging Face Hub the first time you run:
+
+    python your_script.py --model dalianis/SweBERT-NER
 
 #### Model files
 
