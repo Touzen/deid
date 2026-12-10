@@ -22,7 +22,7 @@ There are three different scripts depending on what type of data you are working
 
 | Option | Default | Description |
 |---|---|---|
-| `--model` | (required) | Directory of the fine-tuned NER model. |
+| `--model` | (required) Path to a fine-tuned NER model directory, or a Hugging Face model ID such as [`dalianis/SweBERT-NER`](https://huggingface.co/dalianis/SweBERT-NER). | Directory or Hub ID of the fine-tuned NER model. |
 | `--input` | (required) | Text file to deidentify (UTF-8). |
 | `--output` | `INPUT_LOCATION.out` | Where to write the tagged text. |
 | `--tokenizer` | `models/bert_base_cased_sv` | Tokenizer of the base model, the same one used in training. Text is not lowercased. |
