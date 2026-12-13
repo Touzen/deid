@@ -559,9 +559,10 @@ def generate_lines(file_location, length=None):
 # UPPDATERING 3: nya parametrar tokenizer_location, date_tag, pnr_tag och batch_size
 # UPPDATERING 11: nya parametrar phone_tag och email_tag
 # def main(model_location, file_location, out_location, total_lines, sentencize):
+# UPPDATERING 15: ny parameter text
 def main(model_location, file_location, out_location, total_lines, sentencize,
          tokenizer_location, date_tag, pnr_tag, batch_size,
-         phone_tag='auto', email_tag='auto'):
+         phone_tag='auto', email_tag='auto', text=None):
     # UPPDATERING 4: i stället för pipelinen laddas tokeniserare, modell och
     # etikettnamn var för sig, precis som i predict.py.
     #   - tokeniseraren kommer från grundmodellen och gör inte om texten till gemener
@@ -579,6 +580,14 @@ def main(model_location, file_location, out_location, total_lines, sentencize,
 #    tokenizer = BertTokenizerFast.from_pretrained(tokenizer_location, do_lower_case=False)
     model = BertForTokenClassification.from_pretrained(model_location).to(device).eval()
     id2tag = load_labels(model_location, model)
+
+    # UPPDATERING 15 (ny): med --text taggas bara den texten, och resultatet
+    # skrivs ut i terminalen i stället för till en fil
+    if text is not None:
+        sgml_texts = tag_texts([text], tokenizer, model, id2tag, device,
+                               date_tag, pnr_tag, batch_size, phone_tag, email_tag)
+        print(sgml_texts[0])
+        return
 
     if sentencize:
         data = generate_sentences(file_location, total_lines)
@@ -623,6 +632,10 @@ if __name__ == '__main__':
     parser.add_argument('--test_rules', dest='test_rules', type=str,
                         help='Visar vad reglerna hittar i en text, utan modell. '
                              'T.ex. --test_rules "Hon kom sept 18."')
+    # UPPDATERING 15 (ny): tagga en textsträng direkt med modellen
+    parser.add_argument('--text', dest='text', type=str,
+                        help='Taggar en text med modellen och skriver ut resultatet, '
+                             'utan in- och utfil. T.ex. --text "Anna ringde 070-123 45 67."')
     parser.add_argument('--output', dest='output_location', type=str, required=False)
     # UPPDATERING 7: --lines är ett antal rader och ska vara ett heltal.
     # parser.add_argument('--lines', dest='total_lines', type=str, required=False)
@@ -632,9 +645,14 @@ if __name__ == '__main__':
     # parser.add_argument('--sentencize', dest='sentencize', type=bool, required=False, default=False)
     parser.add_argument('--sentencize', dest='sentencize', action='store_true')
     # UPPDATERING 7 (ny): tokeniserare, regler och batchstorlek, samma som i predict.py
+    # UPPDATERING 15: utan --tokenizer används tokeniseraren i modellmappen
+    # parser.add_argument('--tokenizer', dest='tokenizer_location', type=str,
+    #                     default='model',
+    #                     help='Grundmodellens tokeniserare (samma som vid träningen)')
     parser.add_argument('--tokenizer', dest='tokenizer_location', type=str,
-                        default='models/bert_base_cased_sv',
-                        help='Grundmodellens tokeniserare (samma som vid träningen)')
+                        default=None,
+                        help='Grundmodellens tokeniserare (samma som vid träningen). '
+                             'Utan --tokenizer används den i modellmappen (--model)')
     parser.add_argument('--date_tag', dest='date_tag', default='auto',
                         help="Taggtyp för datumregeln. 'auto' gissar, 'none' stänger av")
     parser.add_argument('--pnr_tag', dest='pnr_tag', default='auto',
@@ -655,15 +673,26 @@ if __name__ == '__main__':
             for s, e in finder(args.test_rules):
                 print(f'{name}: {args.test_rules[s:e]}')
         raise SystemExit
-    if not args.model_location or not args.file_location:
-        parser.error('--model och --input behövs')
+    # UPPDATERING 15: med --text behövs inte --input
+    # if not args.model_location or not args.file_location:
+    #     parser.error('--model och --input behövs')
+    if not args.model_location:
+        parser.error('--model behövs')
+    if not args.file_location and args.text is None:
+        parser.error('--input eller --text behövs')
 
-    output_location = args.output_location or args.file_location + '.out'
+    # output_location = args.output_location or args.file_location + '.out'
+    output_location = args.output_location or (
+        args.file_location + '.out' if args.file_location else None)
+
+    # UPPDATERING 15: utan --tokenizer används tokeniseraren i modellmappen
+    tokenizer_location = args.tokenizer_location or args.model_location
 
     with torch.no_grad():
         # UPPDATERING 8: skickar med de nya argumenten
         # UPPDATERING 11: även phone_tag och email_tag
         # main(args.model_location, args.file_location, output_location, args.total_lines, args.sentencize)
+        # UPPDATERING 15: tokenizer_location och text
         main(args.model_location, args.file_location, output_location, args.total_lines, args.sentencize,
-             args.tokenizer_location, args.date_tag, args.pnr_tag, args.batch_size,
-             args.phone_tag, args.email_tag)
+             tokenizer_location, args.date_tag, args.pnr_tag, args.batch_size,
+             args.phone_tag, args.email_tag, args.text)

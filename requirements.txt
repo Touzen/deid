@@ -1,6 +1,6 @@
 torch
 transformers==4.44.0
 click
-numpy
+numpy<2
 tqdm
 datasets

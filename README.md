@@ -10,6 +10,42 @@ You can either run the code directly on your computer or create a docker image c
 
 Run the `install.sh` script.
 
+## Quick start
+
+These examples use the model [SweBERT-NER](https://huggingface.co/dalianis/SweBERT-NER). It can be used from a local directory or directly from the Hugging Face Hub. To keep a local copy in the directory `model/`, run:
+
+    hf download dalianis/SweBERT-NER --local-dir model
+
+### Tag a text file
+
+    python deid.py --model model/ --input data/HB-deid-klin.txt --output data/HB-deid-klin-tagged.txt
+
+Tags `data/HB-deid-klin.txt` with the model in `model/` and the rules, and writes the result to `data/HB-deid-klin-tagged.txt`. In the output, every entity is wrapped in a tag named after its label, e.g. `<First_Name>Anna</First_Name>`. The tokenizer is read from the same directory, since SweBERT-NER includes its tokenizer files.
+
+### Tag a single text
+
+    python deid.py --model model/ --text "Anna Svensson, 800101-1234, på Floragatan 14, 114 28 Stockholm, tel 08-23 45 67 ringde den 5 juli."
+
+Tags the text given on the command line and prints the result in the terminal. No input or output file is needed, so this is a quick way to try the model. Names and places are found by the model. The personal identity number `800101-1234`, the phone number `08-23 45 67` and the date `5 juli` are also found by the rules.
+
+If the text contains `!`, put it in single quotes (`'...'`). Otherwise zsh and bash treat `!` as a history command.
+
+### Use the model directly from the Hugging Face Hub
+
+    python deid.py --model dalianis/SweBERT-NER --text "Anna Svensson, 800101-1234, på Floragatan 14, 114 28 Stockholm, tel 08-23 45 67 ringde den 5 juli."
+
+The same as above, but the model is given as a Hub ID instead of a directory. The first run downloads the model (about 500 MB) to the Hugging Face cache, `~/.cache/huggingface/hub`, and later runs use the cached copy. The label names are read from the model's `config.json`, which has the same labels in the same order as `unique_tags.json`. `--input` and `--output` work the same way with a Hub ID.
+
+After the first download, you can make sure that no request is sent to the Hub, for example when working with patient data:
+
+    HF_HUB_OFFLINE=1 python deid.py --model dalianis/SweBERT-NER --text "..."
+
+### Replace the sensitive data
+
+    python replace.py --input data/HB-deid-klin-tagged.txt --output data/HB-deid-klin-pseudo.txt --strategy pseudo
+
+Reads the tagged file from the first example and replaces every entity with a pseudonym of the same class, e.g. another first name of the same gender, a date moved back in time or a made-up e-mail address (see [Pseudonyms](#pseudonyms)). Labels without a pseudonym class, such as `Organisation`, `Website` and `Nationality`, are left unchanged. Use `--strategy mask` to replace all entities with X's, or `--strategy tag` to replace them with their label.
+
 ## Instructions for deidentifying
 
 These instructions assume that you are in an environment with the necessary dependencies installed. If this does not describe your setup, please follow the instructions in the end of this README.
@@ -19,13 +55,15 @@ There are three different scripts depending on what type of data you are working
 ### Plain text files
 
     python deid.py --model MODEL_LOCATION --input INPUT_LOCATION [--output OUTPUT_LOCATION] [--tokenizer TOKENIZER_LOCATION]
+    python deid.py --model MODEL_LOCATION --text TEXT [--tokenizer TOKENIZER_LOCATION]
 
 | Option | Default | Description |
 |---|---|---|
-| `--model` | (required) Path to a fine-tuned NER model directory, or a Hugging Face model ID such as [`dalianis/SweBERT--NER`](https://huggingface.co/dalianis/SweBERT-NER). | Directory or Hub ID of the fine-tuned NER model. |
-| `--input` | (required) | Text file to deidentify (UTF-8). |
+| `--model` | (required) Path to a fine-tuned NER model directory, or a Hugging Face model ID such as [`dalianis/SweBERT-NER`](https://huggingface.co/dalianis/SweBERT-NER). | Directory or Hub ID of the fine-tuned NER model. |
+| `--input` | (required unless `--text` is given) | Text file to deidentify (UTF-8). |
+| `--text TEXT` | | Tag `TEXT` with the model and the rules and print the result. No input or output file is used. |
 | `--output` | `INPUT_LOCATION.out` | Where to write the tagged text. |
-| `--tokenizer` | `models/bert_base_cased_sv` | Tokenizer of the base model, the same one used in training. Text is not lowercased. |
+| `--tokenizer` | the model (`--model`) | Tokenizer of the base model, the same one used in training. Text is not lowercased. Only needed if the model has no tokenizer files of its own. |
 | `--sentencize` | off | Split each line into sentences with spaCy and tag every sentence separately, writing one sentence per line. Without this flag, the whole file is tagged as one text, so a sentence can continue across a line break. |
 | `--batch_size` | `16` | Number of text chunks sent to the model at a time. |
 | `--lines` | counted | Number of lines in the input. Only used for the progress bar. |
@@ -208,7 +246,7 @@ Finally, you can start the container and run the non-docker instructions.
 
     sudo docker run --gpus all -v /path/to/data:/data -v /path/to/ner-model:/model -it deid bash
 
-`deid.py` also needs the tokenizer of the base model. If it is not at `models/bert_base_cased_sv` inside the container, mount it as well and point to it with `--tokenizer`:
+`deid.py` reads the tokenizer from the model directory. If the model has no tokenizer files of its own, mount the base model as well and point to it with `--tokenizer`:
 
     sudo docker run --gpus all -v /path/to/data:/data -v /path/to/ner-model:/model -v /path/to/base-model:/tokenizer -it deid bash
     python deid.py --model /model --tokenizer /tokenizer --input /data/in.txt --output /data/out.txt
